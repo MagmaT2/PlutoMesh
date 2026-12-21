@@ -35,3 +35,7 @@ The server listens on localhost. Chat and TX history live in memory. The node ID
 Run `python test_mesh.py` for offline packet and settings tests. With the server running, Edge and Playwright installed, run `python ui_test.py` for browser checks. These tests do not transmit over radio.
 
 Independent project using [pyadi-iio](https://github.com/analogdevicesinc/pyadi-iio), [lora-phy](https://pypi.org/project/lora-phy/), [Meshtastic protobufs](https://github.com/meshtastic/protobufs) and [Leaflet](Leaflet-LICENSE.txt). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## License
+
+PlutoMesh is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Third-party components retain their own licenses, including [Leaflet](Leaflet-LICENSE.txt).
