@@ -34,8 +34,8 @@ PlutoMesh — экспериментальный клиент Meshtastic для 
 
 Для автономных тестов выполните `python test_mesh.py`. Для проверки интерфейса при работающем сервере нужны Edge, Playwright и команда `python ui_test.py`. Тесты не отправляют пакеты в эфир.
 
-Независимый проект на базе [pyadi-iio](https://github.com/analogdevicesinc/pyadi-iio), [lora-phy](https://pypi.org/project/lora-phy/), [Meshtastic protobufs](https://github.com/meshtastic/protobufs) и [Leaflet](Leaflet-LICENSE.txt). Карта © [участники OpenStreetMap](https://www.openstreetmap.org/copyright).
+Независимый проект на базе [pyadi-iio](https://github.com/analogdevicesinc/pyadi-iio), [lora-phy](https://pypi.org/project/lora-phy/), [Meshtastic protobufs](https://github.com/meshtastic/protobufs) и [Leaflet](third_party/Leaflet-LICENSE.txt). Карта © [участники OpenStreetMap](https://www.openstreetmap.org/copyright).
 
 ## Лицензия
 
-PlutoMesh распространяется по [лицензии GNU General Public License версии 3](LICENSE) (`GPL-3.0-only`). На сторонние компоненты, включая [Leaflet](Leaflet-LICENSE.txt), распространяются их собственные лицензии.
+PlutoMesh распространяется по [лицензии GNU General Public License версии 3](LICENSE) (`GPL-3.0-only`). На сторонние компоненты, включая [Leaflet](third_party/Leaflet-LICENSE.txt), распространяются их собственные лицензии.
