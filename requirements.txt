@@ -1,0 +1,11 @@
+numpy==2.5.5
+scipy==1.18.1
+pylibiio==1.0
+pyadi-iio==0.0.21
+lora-phy==0.3.0
+meshtastic==2.3.11
+protobuf==7.37.1
+paho-mqtt==2.2.0
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12

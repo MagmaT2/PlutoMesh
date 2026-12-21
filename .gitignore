@@ -1,0 +1,14 @@
+vendor/
+testlibs/
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+node.txt
+*.json
+*.log
+.env*
+*.zip
+*.tmp
+.vscode/
+.idea/

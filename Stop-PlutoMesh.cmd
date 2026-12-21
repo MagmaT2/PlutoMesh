@@ -1,0 +1,2 @@
+@echo off
+powershell.exe -NoProfile -Command "$listener=Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue; if($listener){$proc=Get-CimInstance Win32_Process -Filter ('ProcessId='+$listener.OwningProcess); if($proc.Name -eq 'python.exe' -and $proc.CommandLine -match 'python(.exe)?\x22?\s+app\.py(\s+--(usb|mqtt|national|headless))*\s*$' -and (Invoke-RestMethod 'http://127.0.0.1:8765/state').groups -contains 'MediumFast'){Stop-Process -Id $proc.ProcessId}}"

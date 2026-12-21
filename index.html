@@ -1,0 +1,222 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(!location.search&&localStorage.language==='en')location.replace('/?lang=en')</script>
+<title>PlutoMesh · Екатеринбург</title><link rel="stylesheet" href="/leaflet.css">
+<style>
+*{box-sizing:border-box}body{--paper:#fff;--bg:#f4f7f8;--ink:#172a38;--muted:#607583;--line:#dce4e8;--mint:#e1f6ef;--accent:#007d68;margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 "Segoe UI",sans-serif}
+body.dark{color-scheme:dark;--paper:#182532;--bg:#101c26;--ink:#ecf4fa;--muted:#a1b6c8;--line:#324252;--mint:#133e39;--accent:#60dfbd}
+.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.77)}
+header,footer,.row{display:flex;align-items:center;gap:10px}header{height:68px;padding:0 20px;border-bottom:1px solid var(--line)}h1{font-size:21px;letter-spacing:-.7px}h2{font-size:18px;margin:0}small,.hint{color:var(--muted);font-size:12px}button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover{background:var(--mint)}button:disabled{opacity:.52;cursor:default}.primary,.primary:hover{color:white;background:#007d68;border:0}.grow{flex:1;min-width:0}.city{border-left:1px solid var(--line);padding-left:22px;margin-left:12px}.pill{border-radius:20px;padding:5px 12px;background:var(--bg);font-size:12px;font-weight:600}.live{background:var(--mint);color:var(--accent)}
+main{display:grid;grid-template-columns:clamp(345px,28vw,460px) auto;height:calc(100dvh - 100px)}
+aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+section{padding:18px;border-bottom:1px solid var(--line)}#chat{flex:1;overflow:auto;background:var(--bg);padding:16px;overflow-wrap:anywhere}#chat article{margin-bottom:14px}article div{background:var(--paper);padding:9px 12px;border-radius:3px 13px 13px;margin-top:4px;width:fit-content;white-space:pre-wrap}article b{color:var(--accent)}article.mine{text-align:right}article.mine div{margin-left:auto;background:var(--mint);text-align:left}
+.empty{text-align:center;margin:15vh auto 0;max-width:250px;color:var(--muted)}.empty svg{color:var(--accent);margin-bottom:10px}.empty b{display:block;color:var(--ink);font-size:16px}
+#geo{position:relative;min-width:0;min-height:0}#map{height:100%;background:var(--bg)}.float{position:absolute;z-index:500;background:var(--paper);border-radius:12px;box-shadow:0 3px 16px #132f4826;border:1px solid var(--line)}
+#search{top:16px;left:16px;width:min(320px,65%);padding:12px 16px}
+details{right:16px;bottom:30px;padding:11px 15px;font-size:12px;max-height:70%;overflow:auto}summary{cursor:pointer;font-weight:bold;font-size:14px}.hex{display:inline-block;width:15px;height:17px;vertical-align:middle;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-right:8px}.pin{filter:drop-shadow(0 1px 2px #142336aa)}.pin i{width:24px;height:27px;background:white;display:grid;place-items:center}.pin i i{width:20px;height:23px;margin:0;color:white;font-weight:bold}
+#list{bottom:28px;left:16px;max-height:58%;overflow:auto;max-width:calc(100% - 32px)}#list button{border:0;display:block;width:100%;text-align:left}#rows{width:340px;max-width:100%}#rows button{border-top:1px solid var(--line);border-radius:0;font-size:13px}
+.leaflet-tooltip,.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--paper);color:var(--ink);border:none}.leaflet-tooltip{white-space:normal;padding:15px;border-radius:12px}.card{width:218px;font:13px/1.6 "Segoe UI";overflow-wrap:anywhere}.card h2{text-align:center;color:var(--accent)}.card div{display:flex;justify-content:space-between;gap:8px}.card b{text-align:right;max-width:64%}hr{border:0;border-top:1px solid var(--line)}
+footer{height:32px;padding:0 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
+dialog{background:var(--paper);color:inherit;border:0;padding:24px;border-radius:16px;width:min(440px,96%)}dialog::backdrop{background:#10283970}label{display:block;margin:14px 0}label input[type=checkbox]{accent-color:#007d68}#notice{position:fixed;top:75px;left:50%;transform:translateX(-50%);z-index:9999;background:#9c4026;color:white;border-radius:10px;padding:12px}#status{overflow-wrap:anywhere}
+@media(max-width:850px){.city,.wide{display:none}#myNode{padding:4px 6px}h1{font-size:17px}header{padding:0 10px;gap:6px}header button{padding:8px}main{grid-template-columns:1fr;grid-template-rows:50% 50%}#geo{grid-row:1}section{padding:8px 12px}.empty{margin:8px auto}.empty svg{display:none}details{bottom:22px}#list{bottom:22px}}
+</style>
+<header><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#007d68" d="M18 0 36 10V30L18 40 0 30V10Z"/><path stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round" d="M7 20h4l3-8 6 16 3-8h6"/></svg><h1>PlutoMesh</h1><div class="city"><b>Екатеринбург</b><br><small>RU · Слот 1 · 868,825 МГц</small></div><div class="grow"></div>
+<button class="pill live" id="myNode" aria-label="Моя нода"></button><span id="link" class="pill wide"></span><button id="theme" title="Сменить тему">◐</button><button id="settings">⚙ Настройки</button></header>
+<main><aside><section><div class="row"><h2 class="grow">Общий чат</h2><small id="count"></small></div>
+<div class="row" style="margin-top:10px"><select class="grow" id="group" aria-label="Канал"><option value="MediumFast">Екатеринбург · MediumFast</option><option value="@RU">Россия · Все города</option></select><button id="add" title="Добавить канал">＋</button></div></section>
+<div id="chat"></div>
+<section><div id="txStatus" class="hint" style="overflow-wrap:anywhere"></div><form id="form" class="row"><input autocomplete="off" class="grow" id="text" placeholder="Написать сообщение…" maxlength="200"><button class="primary" id="send" disabled title="Передать в эфир">Отправить</button></form>
+<div class="row" style="margin-top:7px"><small id="mode" class="grow"></small><small id="bytes">0 / 200 Б</small></div></section></aside>
+<div id="geo"><div id="map"></div><input class="float" id="search" type="search" placeholder="Поиск по имени или ID ноды">
+<details class="float" id="legend"><summary>Легенда</summary></details>
+<div class="float" id="list"><button id="nodes"></button><div id="rows" hidden></div></div></div></main>
+<footer><span id="status"></span><span class="grow"></span><span id="stats"></span></footer>
+<dialog id="profile">
+<div class="row"><h2 class="grow">Моя нода</h2><button onclick="this.closest('dialog').close()">✕</button></div>
+<div id="ownCard" style="margin:18px auto;width:fit-content"></div>
+<button class="primary" id="editNode" style="width:100%">Настройки передачи</button>
+</dialog>
+<dialog id="prefs"><div class="row"><h2 class="grow">Настройки</h2><button id="close">✕</button></div>
+<label class="row">Язык / Language <select id="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+<p><b id="device"></b> <small id="me"></small><br>MediumFast · SF9 · 250 кГц · 4/5</p>
+<div class="row"><input class="grow" id="uri" value="usb:" placeholder="ip:192.168.2.1"><button class="primary" id="connect">Подключить</button></div><small id="info"></small>
+<label><input type="checkbox" id="tx"> Разрешить передачу до закрытия страницы</label>
+<label>Усиление TX, дБ <input id="gain" type="number" min="-80" max="0" value="-40"></label>
+<small>Проверьте антенну TX и допустимую мощность. Каналы с общедоступным ключом AQ==. Передача видна другим участникам.</small><hr>
+<label><input type="checkbox" id="mqtt"> Читать MQTT выбранного региона</label><small>mqtt.onemesh.ru · <span id="topic"></span> · без TLS</small>
+<label><input id="ok" type="checkbox"> OK в MQTT · разрешить шлюзам публикацию</label>
+<label><input id="publish" type="checkbox"> Публиковать свои пакеты в MQTT</label>
+<small>Только Екатеринбург. Новые сообщения, объявления и подтверждённые позиции после TX также уйдут через интернет. Собственная публикация не подтверждает радиосвязь.</small>
+<p><button id="announce" disabled>Объявить ноду в эфире</button></p>
+<div class="row"><input id="lat" class="grow" type="number" step="any" placeholder="Широта"><input id="lon" class="grow" type="number" step="any" placeholder="Долгота"></div>
+<label for="alt">Высота над уровнем моря, м</label>
+<div class="row"><input class="grow" id="alt" type="number" step="1" min="-500" max="100000" placeholder="Не указана"><button id="saveAlt">Сохранить</button></div>
+<p><button id="position" disabled>Отправить позицию…</button> <small id="height"></small></p>
+<small>Координаты станут публичными. Можно указать приблизительную точку. ONEmesh хранит историю позиций до 30 дней.</small>
+<hr><b>Журнал TX</b><div id="txLog" class="hint" style="overflow-wrap:anywhere"></div>
+<label>Считать ноду неактивной через <select id="age"><option value="1">1 ч</option><option value="6">6 ч</option><option value="24" selected>24 ч</option></select></label>
+<label><input id="hide" type="checkbox"> Скрыть неактивные ноды</label>
+<label><input id="scroll" type="checkbox" checked> Прокручивать чат к новым сообщениям</label>
+<button id="done" class="primary" style="width:100%">Готово</button></dialog>
+<div id="notice" hidden></div>
+<script src="/leaflet.js"></script><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const map=L.map('map',{zoomControl:false}).setView([56.838,60.605],12)
+L.control.zoom({position:'topright'}).addTo(map)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
+const colors={ROUTER_CLIENT:'#d6487e',TAK:'#2196a3',TAK_TRACKER:'#3971cf',SENSOR:'#539ef3',TRACKER:'#24a2c2',CLIENT_HIDDEN:'#49cba9',CLIENT_MUTE:'#24b890',CLIENT:'#61be28',CLIENT_BASE:'#a3b91c',REPEATER:'#ef9d22',ROUTER_LATE:'#ff795a',ROUTER:'#df495b',LOST_AND_FOUND:'#d64acc','Роль не получена':'#ab8ae3','Нет связи':'#929da6'}
+const hex=c=>'<i class="hex" style="background:'+c+'"></i>'
+for(let [n,c] of Object.entries(colors))$('legend').innerHTML+='<div style="margin-top:4px">'+hex(c)+n+'</div>'
+$('legend').open=innerWidth>970
+const markers=new Map(), bytes=s=>new TextEncoder().encode(s).length
+const national=()=>$('group').value==='@RU'
+const currentNodes=()=>national()?S.ruNodes:S.nodes
+let S,prev='',timer
+function error(e){$('notice').hidden=false;$('notice').textContent=e;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,5500)}
+async function cmd(op,args={}){
+ const r=await fetch('/cmd'+location.search,{method:'POST',body:JSON.stringify({op,...args})})
+ if(!r.ok)throw Error(await r.json())
+ await refresh()
+}
+window.onunhandledrejection=e=>error(e.reason.message)
+function dark(on){document.body.classList.toggle('dark',on);localStorage.dark=on}
+dark(localStorage.dark==='true')
+$('theme').onclick=()=>dark(!document.body.classList.contains('dark'))
+$('language').value=document.documentElement.lang
+$('language').onchange=e=>{localStorage.language=e.target.value;location.replace('/?lang='+e.target.value)}
+$('settings').onclick=()=>{$('alt').value=S?.profile?.alt??'';$('prefs').showModal()}
+$('saveAlt').onclick=async()=>{
+ if(!$('alt').reportValidity())return
+ await cmd('altitude',{alt:$('alt').value===''?null:$('alt').valueAsNumber})
+ $('saveAlt').textContent='Сохранено'
+}
+$('alt').oninput=()=>$('saveAlt').textContent='Сохранить'
+$('myNode').onclick=()=>{
+ if(!S?.profile)return
+ $('ownCard').innerHTML=card({...S.profile,long:'Моя станция'})
+ $('profile').showModal()
+}
+$('editNode').onclick=()=>{$('profile').close();$('settings').click()}
+$('close').onclick=$('done').onclick=()=>$('prefs').close()
+for(let id of ['hide','scroll','age','uri']){
+ let el=$(id),key=el.type==='checkbox'?'checked':'value'
+ if(localStorage[id]!=null)el[key]=JSON.parse(localStorage[id])
+ el.onchange=()=>{localStorage[id]=JSON.stringify(el[key]);render()}
+}
+$('connect').onclick=async()=>{$('tx').checked=false;await cmd(S.online?'stop':'start',{uri:$('uri').value})}
+$('mqtt').onchange=e=>cmd('mqtt',{enable:e.target.checked,national:national()})
+$('add').onclick=async()=>{let name=prompt('Имя канала на той же частоте с ключом AQ==')?.trim();if(name){await cmd('group',{name});$('group').value=name;await $('group').onchange()}}
+$('group').onchange=async()=>{
+ const ru=national()
+ $('search').value=''
+ $('rows').hidden=true
+ map.closePopup()
+ map.setView(ru?[61,92]:[56.838,60.605],ru?3:12)
+ render()
+ if(ru||S?.national)await cmd('mqtt',{enable:true,national:ru})
+}
+$('search').oninput=()=>{$('rows').hidden=!$('search').value;render()}
+$('nodes').onclick=()=>{$('rows').hidden=!$('rows').hidden}
+$('tx').onchange=$('text').oninput=controls
+$('publish').onchange=async()=>{
+ if($('publish').checked){
+  $('ok').checked=true
+  if(!$('mqtt').checked)await cmd('mqtt',{enable:true,national:false})
+ }
+ controls()
+}
+$('ok').onchange=()=>{if(!$('ok').checked)$('publish').checked=false;controls()}
+function txOptions(){
+ return {name:$('group').value,gain:$('gain').value,ok:$('ok').checked,publish:$('publish').checked}
+}
+$('announce').onclick=async()=>{await cmd('announce',txOptions())}
+$('position').onclick=async()=>{
+ const lat=$('lat').value,lon=$('lon').value
+ if(!lat||!lon)return alert('Укажите широту и долготу')
+ if($('alt').value!==String(S.profile.alt??''))return alert('Сначала сохраните высоту')
+ if(confirm('Передать публично '+lat+', '+lon+(S.profile.alt==null?'':', высота '+S.profile.alt+' м')+' в канал '+$('group').value+($('publish').checked?' и напрямую в MQTT':$('ok').checked?' с разрешением публикации в MQTT':' без разрешения MQTT')+'?'))
+  await cmd('position',{...txOptions(),lat,lon,consent:true})
+}
+function controls(){
+ $('publish').disabled=$('group').value!=='MediumFast'
+ if($('publish').disabled)$('publish').checked=false
+ if(!S?.online)$('tx').checked=false
+ $('tx').disabled=!S?.online
+ const ru=national()
+ $('announce').disabled=$('position').disabled=ru||!$('tx').checked||S?.txBusy||!S?.txLog
+ $('txStatus').textContent=S?.txStatus||''
+ $('txLog').textContent=S?.txLog?.slice().reverse().map(r=>r.kind+' #'+r.id.toString(16)+' · '+r.status+(r.gain!=null?' · '+r.gain+' дБ':'')).join(' / ')||'Нет передач'
+ $('form').style.display=ru?'none':'flex'
+ $('bytes').hidden=ru
+ if(ru){
+  $('send').disabled=true
+  $('mode').textContent='Россия · Только чтение через MQTT'
+  return
+ }
+ let len=bytes($('text').value)
+ $('bytes').textContent=len+' / 200 Б'
+ $('mode').textContent=!S?.online?'PlutoSDR не подключён':!$('tx').checked?'Только приём · TX выключен':$('publish').checked?'PlutoSDR + MQTT':'Передача через PlutoSDR'
+ $('send').disabled=!S?.online||S?.txBusy||!$('tx').checked||len>200||!$('text').value.trim()
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ if($('send').disabled)return
+ await cmd('send',{text:$('text').value,...txOptions()})
+ $('text').value='';controls()
+}
+const age=t=>Math.max(0,Math.floor(Date.now()/1000-t))
+const ago=t=>age(t)<60?'только что':age(t)<3600?Math.floor(age(t)/60)+' мин назад':Math.floor(age(t)/3600)+' ч назад'
+function card(n){
+ let fields=[['ID',n.id],['Город',n.city],['Источник',n.source],['Обновлено',n.time&&ago(n.time)],['Роль',n.role||'Ждём NodeInfo'],['Модем',n.modem||'MediumFast'],['Устройство',n.hw],['Прошивка',n.fw],['Высота',n.alt,' м'],['Позиция',n.pos&&ago(n.pos)],['Заряд',n.battery_level===101?'От сети':n.battery_level,n.battery_level===101?'':'%'],['Напряжение',n.voltage,' В'],['Загрузка',n.channel_utilization,'%'],['Время TX',n.air_util_tx,'%']]
+ return '<section class="card" style="padding:0"><h2>'+esc(n.short||n.id)+'</h2><center>'+esc(n.long)+'</center><hr>'+fields.filter(f=>f[1]!=null).map(([k,v,u])=>'<div>'+k+'<b>'+esc(v)+(u||'')+'</b></div>').join('')+'</section>'
+}
+function render(){
+ if(!S)return
+ controls()
+ $('link').textContent='●  PlutoSDR · '+(S.online?'приём':S.rx.startsWith('Ошибка')?'ошибка':'нет связи')
+ $('link').classList.toggle('live',S.online)
+ $('me').textContent=S.short+' · '+S.me
+ $('myNode').textContent=S.short
+ $('device').textContent=S.profile?.hw||'PlutoSDR Nano'
+ $('height').textContent=S.profile?.alt!=null?'Высота '+S.profile.alt+' м':''
+ $('myNode').title='Моя нода · '+S.me
+ document.querySelector('.city b').textContent=national()?'Россия':'Екатеринбург'
+ document.querySelector('.city small').textContent=national()?'MQTT · Стандартные каналы':'RU · Слот 1 · 868,825 МГц'
+ $('topic').textContent=national()?'msh/RU/#':'msh/RU/EKB/#'
+ $('connect').textContent=S.online?'Отключить':'Подключить'
+ $('info').textContent=S.rx+(S.decoder?' · '+S.decoder:'')
+ $('mqtt').checked=S.mqtt!=='Отключён'
+ $('status').textContent='SDR · '+S.rx+(S.level!=null?' · '+S.level+' дБFS':'')+'　 MQTT · '+S.mqtt
+ $('stats').textContent='Пакетов · '+S.count
+ for(let g of S.groups.slice(1))if(!Array.from($('group').options).some(o=>o.value===g))$('group').add(new Option(g,g))
+ let msgs=national()?S.ruMessages:S.messages.filter(m=>m.group===$('group').value)
+ $('count').textContent='Сообщений · '+msgs.length
+ let html=msgs.map(m=>'<article class="'+(m.id===S.me?'mine':'')+'"><b>'+esc(m.id===S.me?'Вы · '+S.short:currentNodes()[m.id]?.short||m.id)+'</b> <small>'+new Date(m.time*1000).toLocaleTimeString(document.documentElement.lang)+' · '+esc(m.source)+'</small><div>'+esc(m.text)+'</div></article>').join('')||'<div class="empty"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 30a15 15 0 1 1 6 5L8 38Z"/><path d="M15 20h14M15 25h9"/></svg><b>Пока нет сообщений</b><p>'+(national()?(S.mqtt==='Отключён'?'Включите MQTT в настройках.':'Ожидаем сообщения со всей России · '+esc(S.mqtt)):S.online||S.mqtt==='Приём'?'Здесь появятся принятые сообщения канала.':'Подключите PlutoSDR или включите чтение MQTT в настройках.')+'</p></div>'
+ if(html!==prev){$('chat').innerHTML=prev=html;if($('scroll').checked)$('chat').scrollTop=$('chat').scrollHeight}
+ let shown=new Set(),rows=[],q=$('search').value.toLowerCase()
+ for(let n of Object.values(currentNodes()).sort((a,b)=>b.time-a.time)){
+ let off=age(n.time)>3600*Number($('age').value)
+ if(off&&$('hide').checked||![n.id,n.short,n.long].join(' ').toLowerCase().includes(q))continue
+ let color=n.id===S.me?'#0759d4':off?colors['Нет связи']:colors[n.role]||colors['Роль не получена']
+ rows.push('<button data-id="'+n.id+'">'+hex(color)+esc(n.short||n.id)+' · '+esc(n.long)+'<br><small>'+n.id+' · '+ago(n.time)+(n.lat?'':' · без координат')+'</small></button>')
+ if(!n.lat)continue
+ shown.add(n.id)
+ let m=markers.get(n.id)
+ if(!m){
+ m=L.marker([n.lat,n.lon],{icon:L.divIcon({className:'pin',iconSize:[24,27]})}).addTo(map).bindTooltip('',{direction:'auto',offset:[14,0]}).bindPopup('')
+ markers.set(n.id,m)
+ }
+ if(m.color!==color){m.setIcon(L.divIcon({className:'pin',iconSize:[24,27],html:'<i class="hex"><i class="hex" style="background:'+color+'">'+(n.id===S.me?'★':off?'!':'')+'</i></i>'}));m.color=color}
+ let content=card(n)
+ if(content!==m.content){m.setLatLng([n.lat,n.lon]);m.setTooltipContent(content);m.setPopupContent(content);m.content=content}
+ }
+ for(let [k,m] of markers)if(!shown.has(k)){m.remove();markers.delete(k)}
+ $('nodes').textContent='Ноды · '+rows.length+'　 На карте · '+shown.size+'　⌃'
+ $('rows').innerHTML=rows.join('')||'<section>Ноды не найдены</section>'
+}
+$('rows').onclick=e=>{let id=e.target.closest('button')?.dataset.id;if(!id)return;let m=markers.get(id);if(m){map.setView(m.getLatLng(),15);m.openPopup();$('rows').hidden=true}else L.popup().setLatLng(map.getCenter()).setContent(card(currentNodes()[id])).openOn(map)}
+async function refresh(){
+ try{S=await (await fetch('/state'+location.search)).json()}catch(e){S=null;$('status').textContent='Нет связи с программой';controls();return}
+ render()
+}
+refresh();setInterval(refresh,1800)
+</script></html>
